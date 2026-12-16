@@ -21,7 +21,8 @@ jobs:
           python-version: "3.13"
       - name: Run entry
         run: |
-          mkdir -p /tmp/output
+          sudo mkdir -p /output
+          sudo chmod 777 /output
           python3 main.py
           cat /output/entry.txt
           python3 -c "import pathlib; t=pathlib.Path('/output/entry.txt').read_text(); assert 1 <= len(t) <= 160, len(t); print(len(t))"
